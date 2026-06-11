@@ -1,0 +1,50 @@
+SET PAGESIZE 200
+SET LINESIZE 240
+SET LONG 100000
+SET LONGCHUNKSIZE 100000
+SET TRIMSPOOL ON
+SET TRIMOUT ON
+SET VERIFY OFF
+SET FEEDBACK ON
+SET TAB OFF
+SET WRAP ON
+
+ACCEPT sql_id CHAR PROMPT 'Enter SQL_ID: '
+
+COLUMN sql_id FORMAT A13 HEADING 'SQL_ID'
+COLUMN plan_hash_value FORMAT 9999999999999 HEADING 'PLAN_HASH'
+COLUMN id FORMAT 99999 HEADING 'ID'
+COLUMN parent_id FORMAT 99999 HEADING 'PID'
+COLUMN operation FORMAT A24 HEADING 'OPERATION'
+COLUMN options FORMAT A16 HEADING 'OPTIONS'
+COLUMN object_owner FORMAT A14 HEADING 'OWNER'
+COLUMN object_name FORMAT A28 HEADING 'OBJECT_NAME'
+COLUMN object_type FORMAT A12 HEADING 'OBJ_TYPE'
+COLUMN cost FORMAT 999,999,999 HEADING 'COST'
+COLUMN cardinality FORMAT 999,999,999,999 HEADING 'CARD'
+COLUMN bytes FORMAT 999,999,999,999 HEADING 'BYTES'
+COLUMN access_predicates FORMAT A55 WORD_WRAPPED HEADING 'ACCESS_PRED'
+COLUMN filter_predicates FORMAT A55 WORD_WRAPPED HEADING 'FILTER_PRED'
+
+SELECT
+    sql_id,
+    plan_hash_value,
+    id,
+    parent_id,
+    operation,
+    options,
+    object_owner,
+    object_name,
+    object_type,
+    cost,
+    cardinality,
+    bytes,
+    access_predicates,
+    filter_predicates
+FROM
+    dba_hist_sql_plan
+WHERE
+    sql_id = '&sql_id'
+ORDER BY
+    plan_hash_value,
+    id;
